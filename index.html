@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Calculator UI</title>
+    <link rel="stylesheet" href="diseño.css">
+</head>
+<body>
+
+<div class="card">
+    
+    <div class="input-group">
+        <div class="input-box">
+            <label>DÍA</label>
+            <input type="number" placeholder="DD" id="day">
+        </div>
+
+        <div class="input-box">
+            <label>MES</label>
+            <input type="number" placeholder="MM" id="month">
+        </div>
+
+        <div class="input-box">
+            <label>AÑO</label>
+            <input type="number" placeholder="YYYY" id="year">
+        </div>
+    </div>
+
+    <div class="divider">
+        <button class="btn" onclick="calculateAge()">
+            ➤
+        </button>
+    </div>
+
+    <div class="result">
+        <h1><span id="years">--</span> years</h1>
+        <h1><span id="months">--</span> months</h1>
+        <h1><span id="days">--</span> days</h1>
+    </div>
+
+</div>
+
+<script>
+function calculateAge() {
+    const day = parseInt(document.getElementById("day").value);
+    const month = parseInt(document.getElementById("month").value) - 1;
+    const year = parseInt(document.getElementById("year").value);
+
+    const birthDate = new Date(year, month, day);
+    const today = new Date();
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    if (days < 0) {
+        months--;
+        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += prevMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    document.getElementById("years").textContent = years;
+    document.getElementById("months").textContent = months;
+    document.getElementById("days").textContent = days;
+}
+</script>
+
+</body>
+</html>

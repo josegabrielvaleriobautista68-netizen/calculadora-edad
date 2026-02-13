@@ -1,0 +1,80 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #fffefe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgb(177, 246, 255);
+    padding: 40px;
+    border-radius: 20px 20px 100px 20px;
+    width: 500px;
+}
+
+.input-group {
+    display: flex;
+    gap: 20px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgb(12, 11, 11);
+    margin-bottom: 8px;
+}
+
+.input-box input {
+    width: 120px;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #080808;
+}
+
+.divider {
+    position: relative;
+    margin: 40px 0;
+    border-top: 1px solid #2491b3;
+}
+
+.btn {
+    position: absolute;
+    right: 0;
+    top: -25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background-color: #263233;
+    color: rgb(245, 239, 239);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: rgb(8, 233, 203);
+}
+
+.numero {
+    color: #4d00f3; 
+}
+
+
+
+
+
